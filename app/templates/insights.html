@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set title = "Insights " ~ session.code %}
+{% block content %}
+<section class="card">
+  <div class="flex items-center justify-between gap-4">
+    <div>
+      <h1 class="text-xl font-semibold">Insights</h1>
+      <p class="muted text-sm">Total réponses: <strong>{{ stats.total_answers }}</strong></p>
+    </div>
+    <div class="flex gap-3">
+      <a href="/s/{{ session.code }}" class="underline">← Retour</a>
+      <a href="/s/{{ session.code }}/export.csv" class="underline">Exporter CSV</a>
+    </div>
+  </div>
+
+  <h2 class="font-semibold mt-6 mb-2">Top questions (par nombre de réponses)</h2>
+  {% if stats.top_questions %}
+    <ol class="list-decimal pl-5 space-y-2">
+      {% for t in stats.top_questions %}
+        <li>
+          <div class="font-medium">{{ t.question }}</div>
+          <div class="text-xs muted">{{ t.count }} réponse(s)</div>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="muted">Pas assez de données.</p>
+  {% endif %}
+</section>
+{% endblock %}

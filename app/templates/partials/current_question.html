@@ -1,0 +1,11 @@
+{% if current_question %}
+  <div class="border rounded-lg p-4 bg-slate-50">
+    <div class="text-xs muted mb-1">Question active</div>
+    <div class="text-lg font-semibold">{{ current_question.text }}</div>
+  </div>
+{% else %}
+  <div class="border rounded-lg p-4 bg-amber-50">
+    <div class="font-semibold">Aucune question active.</div>
+    <div class="muted text-sm">Clique sur “Tirer une question” pour commencer.</div>
+  </div>
+{% endif %}

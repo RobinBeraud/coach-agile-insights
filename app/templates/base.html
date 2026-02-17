@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "Coach-Agile" }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="border-b bg-white">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="font-bold">Coach-Agile</a>
+      {% if session %}
+      <div class="text-sm muted">Session: <strong>{{ session.name }}</strong> ({{ session.code }})</div>
+      {% endif %}
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto px-4 py-6">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="max-w-4xl mx-auto px-4 py-10 text-sm muted">
+    MVP — Questions puissantes, sessions, réponses anonymes.
+  </footer>
+</body>
+</html>

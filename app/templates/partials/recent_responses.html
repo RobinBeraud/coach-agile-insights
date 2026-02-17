@@ -1,0 +1,12 @@
+{% if recent %}
+  <ul class="space-y-3">
+    {% for r in recent %}
+      <li class="border rounded-lg p-3 bg-white">
+        <div class="text-xs muted">{{ r.created_at }}</div>
+        <div class="whitespace-pre-wrap">{{ r.answer }}</div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">Pas encore de réponses.</p>
+{% endif %}

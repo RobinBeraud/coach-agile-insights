@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "key": "sprint_goal",
+      "label": "Sprint Goal & Sprint Backlog",
+      "questions": [
+        "Si on payait ce Sprint avec notre propre argent, quel travail maximiserait nos chances de récupérer cet argent ?",
+        "Si on n'avait qu'une seule journée pour livrer quelque chose de valable sur ce Sprint, on livrerait quoi ?",
+        "Quand on atteindra le Sprint Goal, qu'est-ce qui aura clairement changé pour les stakeholders ?"
+      ]
+    },
+    {
+      "key": "break_down_pbi",
+      "label": "Découper les gros Product Backlog Items",
+      "questions": [
+        "Quelle est la manière la plus petite et la plus simple d'implémenter cet item ?",
+        "Quelles étapes du parcours utilisateur peut-on implémenter maintenant, et lesquelles plus tard ?",
+        "Quels critères d'acceptation peut-on repousser sans trop d'impact ?"
+      ]
+    },
+    {
+      "key": "focus_sprint",
+      "label": "Focus pendant le Sprint",
+      "questions": [
+        "En quoi travailler sur cet item nous rapproche du Sprint Goal ?",
+        "Plutôt que démarrer du nouveau, où peux-tu aider à finir un travail déjà commencé ?",
+        "Quel est le plus gros goulot d'étranglement aujourd'hui, et que peut-on faire pour le réduire ?"
+      ]
+    },
+    {
+      "key": "double_loop",
+      "label": "Challenger les croyances (Double-loop learning)",
+      "questions": [
+        "Qui d'autre pense que c'est vrai ?",
+        "Qu'est-ce qui devrait se passer pour que tu lâches cette croyance ?",
+        "Que se passe-t-il si cette croyance s'avère fausse ?"
+      ]
+    },
+    {
+      "key": "dad",
+      "label": "Discovery & Action Dialogue",
+      "questions": [
+        "Comment sais-tu que le problème est présent ?",
+        "Qu'est-ce qui t'empêche de prendre ces actions tout le temps ?",
+        "Que faut-il faire pour que ça arrive ? Des volontaires ?"
+      ]
+    },
+    {
+      "key": "value_switch",
+      "label": "Passer du technique à la valeur",
+      "questions": [
+        "Comment le marketing/les ventes expliqueraient le bénéfice à un nouveau client ?",
+        "Comment expliquerais-tu cet item à un ado de 14 ans ?",
+        "Si les utilisateurs écrivaient une review, que diraient-ils du bénéfice ?"
+      ]
+    }
+  ]
+}

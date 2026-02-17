@@ -1,0 +1,3 @@
+/* small extras; Tailwind is via CDN */
+.card { border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1rem; background: white; }
+.muted { color: #6b7280; }
