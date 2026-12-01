@@ -1,57 +1,63 @@
-# Coach-Agile (MVP)
-Une application web (FastAPI + SQLite + HTMX) pour faciliter des sessions de questions puissantes (Scrum Master / Coach Agile).
+# Coach Agile Insights
 
-## Fonctionnalités (MVP)
-- Créer une session (nom, catégories de questions)
-- Partager un lien participants
-- Tirer une question aléatoire (facilitateur)
-- Collecter des réponses anonymes
-- Page "Insights" (liste + export CSV)
+Powerful questions for a team, asked live, answered anonymously.
 
-## Stack
-- FastAPI (Python)
-- SQLModel (SQLite)
-- Jinja2 templates
-- HTMX pour interactions sans SPA
-- Tailwind via CDN
+A small web app for Scrum Masters and agile coaches. You open a session, share a link, draw a question, and the team answers from their phones without their names attached. You get the answers on one page and as a CSV.
 
-## Lancer en local
+Status: MVP. It works, it is small, and it is meant to be read and extended.
+
+## What it does
+
+- Create a session and pick the question categories.
+- Share a participant link (a short session code).
+- Draw a random question as the facilitator.
+- Collect anonymous answers in real time.
+- Read them on an "Insights" page and export them as CSV.
+
+The questions live in `app/data/questions.seed.json` (in French). Edit the file to add your own: the app imports it when the database is empty.
+
+## Run it locally
+
 ```bash
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
-Puis ouvrir http://127.0.0.1:8000
 
-## Déploiement sur un serveur (ex: coach-agile.com)
-### Option A — Docker (recommandée)
-1) Sur ton serveur:
+Then open http://127.0.0.1:8000
+
+## Deploy it
+
+With Docker:
+
 ```bash
-git clone <ton-repo> coach-agile
-cd coach-agile
-docker build -t coach-agile:latest .
-docker run -d --name coach-agile -p 8000:8000 -v $(pwd)/data:/app/data coach-agile:latest
+docker build -t coach-agile-insights .
+docker run -d --name coach-agile-insights -p 8000:8000 -v $(pwd)/data:/app/data coach-agile-insights
 ```
 
-2) Reverse proxy + HTTPS (Caddy très simple)
-Installe Caddy puis crée `/etc/caddy/Caddyfile`:
+Put a reverse proxy with HTTPS in front of it. With Caddy, the whole configuration is:
+
 ```
-coach-agile.com {
+your-domain.example {
   reverse_proxy 127.0.0.1:8000
 }
 ```
-Recharge Caddy. Il gère automatiquement Let's Encrypt.
 
-3) DNS
-- Crée un enregistrement A `coach-agile.com` vers l'IP de ton serveur.
+Without Docker: Python 3.11 or later, install the requirements, run uvicorn behind a reverse proxy.
 
-### Option B — Sans Docker (systemd)
-- Installe Python 3.11+, installe requirements, lance via uvicorn/gunicorn + reverse proxy.
+## Stack
 
-## Données / Questions
-Les questions sont stockées dans `app/data/questions.seed.json`.
-Tu peux les éditer / compléter puis relancer l'app: elle importe automatiquement si la base est vide.
+FastAPI, SQLModel on SQLite, Jinja2 templates, HTMX for the live parts, Tailwind from the CDN. No JavaScript build.
 
-## Licence
-Le code de cette app: MIT (fichier LICENSE).
+## Contributing
+
+Issues and pull requests are welcome. Ideas: question sets in English, a facilitator password per session, a word cloud on the Insights page, tests.
+
+## License
+
+MIT License, see [LICENSE](LICENSE).
+
+---
+
+🇫🇷 Outil de facilitation par les questions puissantes pour Scrum Masters et coachs agiles : sessions en direct, réponses anonymes, export CSV. Maintenu par [Robin Béraud-Sudreau](https://github.com/RobinBeraud) ([coach-agile.com](https://coach-agile.com), [Corporate Mavericks](https://corporatemavericks.com)).
